@@ -45,6 +45,18 @@ nonces; authenticated EOF.
    `mux_concurrency = 256`.
 8. `ReadFrameInto` API for hot loops (caller-owned buffers).
 
+## Install (prebuilt binary)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/turbooserver/turboo-server-tun/main/scripts/install.sh | sh
+# with a systemd service + sample config:
+curl -fsSL https://raw.githubusercontent.com/turbooserver/turboo-server-tun/main/scripts/install.sh | sh -s -- --service
+```
+
+Installs `/usr/local/bin/turboo-tun` (Linux x86_64, SHA256-verified). With
+`--service`, writes `/etc/turboo-tun/config.toml` (edit before starting) and
+`turboo-tun.service`, then: `systemctl enable --now turboo-tun`.
+
 ## Build
 
 Requires Go ≥ 1.26 (vendored dependencies, no network needed):
